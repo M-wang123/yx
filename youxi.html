@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字猜谜小游戏</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .game-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+        }
+        h1 {
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        .tips {
+            margin: 15px 0;
+            font-size: 18px;
+            min-height: 25px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            margin: 10px 0;
+            text-align: center;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background: #ff6b6b;
+            color: white;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+        }
+        .count {
+            margin-top: 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-box">
+        <h1>🔢 数字猜谜</h1>
+        <p>我已经想好了 1~100 之间的一个数字</p>
+        <div class="tips" id="tips">开始猜吧！</div>
+        <input type="number" id="guessInput" placeholder="输入你的数字" min="1" max="100">
+        <br>
+        <button onclick="checkGuess()">提交猜测</button>
+        <button onclick="restartGame()">重新开始</button>
+        <div class="count" id="count">猜测次数：0</div>
+    </div>
+
+    <script>
+        // 生成随机秘密数字
+        let secretNum = Math.floor(Math.random() * 100) + 1;
+        let guessCount = 0;
+
+        // 检查玩家猜测
+        function checkGuess() {
+            const userInput = document.getElementById("guessInput");
+            const tips = document.getElementById("tips");
+            const countText = document.getElementById("count");
+            const userGuess = parseInt(userInput.value);
+
+            // 输入验证
+            if (isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
+                tips.textContent = "❌ 请输入 1~100 之间的有效数字！";
+                tips.style.color = "#ffd93d";
+                return;
+            }
+
+            // 计数+1
+            guessCount++;
+            countText.textContent = `猜测次数：${guessCount}`;
+
+            // 判断结果
+            if (userGuess === secretNum) {
+                tips.textContent = `🎉 恭喜你猜对了！答案就是 ${secretNum}`;
+                tips.style.color = "#4ade80";
+                userInput.disabled = true; // 猜对后禁用输入
+            } else if (userGuess > secretNum) {
+                tips.textContent = "⬇️ 太大了，再小一点！";
+                tips.style.color = "white";
+            } else {
+                tips.textContent = "⬆️ 太小了，再大一点！";
+                tips.style.color = "white";
+            }
+            userInput.value = ""; // 清空输入框
+        }
+
+        // 重新开始游戏
+        function restartGame() {
+            secretNum = Math.floor(Math.random() * 100) + 1;
+            guessCount = 0;
+            document.getElementById("tips").textContent = "开始猜吧！";
+            document.getElementById("tips").style.color = "white";
+            document.getElementById("count").textContent = "猜测次数：0";
+            document.getElementById("guessInput").disabled = false;
+            document.getElementById("guessInput").value = "";
+        }
+    </script>
+</body>
+</html>
